@@ -5,14 +5,14 @@ class BillTest extends munit.FunSuite:
       playerStats = List(playerStats("Alice", 3), playerStats("Bob", 2), playerStats("Jane", 1)),
       eventRange = eventRange
     )
-    val totalBill = euros("30.00")
+    val totalBill  = euros("30.00")
 
     val expectedShares = List(
       PlayerShare(ShortName("Alice"), 3, euros("15.00")),
       PlayerShare(ShortName("Bob"), 2, euros("10.00")),
       PlayerShare(ShortName("Jane"), 1, euros("5.00"))
     )
-    val expected = BillDistribution(
+    val expected       = BillDistribution(
       bill = totalBill,
       perEventBill = euros("10.00"),
       unitCost = euros("5.00"),
