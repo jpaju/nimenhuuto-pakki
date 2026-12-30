@@ -16,7 +16,7 @@ object ConsoleRender:
     println(s"Total attendances: ${stats.totalAttendances}")
     println(f"Average attendance: ${stats.averageAttendance}%.1f")
     println(s"Max attendance: ${formatDate(maxEvent.date)} ($maxCount players)")
-    printEventRange(stats.eventRange)
+    printEventRange(stats.eventRange, uniquePlayers = stats.playerStats.size)
     println()
     stats.playerStats.foreach(a => println(s"${a.name}: ${a.timesAttended}"))
 
@@ -36,7 +36,7 @@ object ConsoleRender:
     if players.nonEmpty then printPlayersTable(players)
 
   def distribution(billDistribution: BillDistribution): Unit =
-    printEventRange(billDistribution.eventRange)
+    printEventRange(billDistribution.eventRange, uniquePlayers = billDistribution.playerShares.size)
     println(s"Per-event bill: ${billDistribution.perEventBill.render}")
     println(s"Bill: ${billDistribution.bill.render}")
     println(s"Cost per attendance: ${billDistribution.unitCost.render}")
@@ -53,11 +53,12 @@ object ConsoleRender:
   private def printSeparator() =
     println("-" * 50)
 
-  private def printEventRange(eventRange: EventRange): Unit =
+  private def printEventRange(eventRange: EventRange, uniquePlayers: Int): Unit =
     printSeparator()
     println(s"First event: ${formatDate(eventRange.firstEvent.date)}")
     println(s"Last event: ${formatDate(eventRange.lastEvent.date)}")
     println(s"Total events: ${eventRange.totalEvents}")
+    println(s"Unique players: $uniquePlayers")
     printSeparator()
 
   private def printPlayersTable(players: List[Player]): Unit =
